@@ -25,6 +25,8 @@ export enum CustomTabs {
 export enum ConfigsFieldType {
 	/** Text input field */
 	INPUT = 'input',
+	/** Masked single-line input for secrets (API keys, tokens). Visual masking only — the value is stored in plain text. */
+	PASSWORD = 'password',
 	/** Multi-line text area for long-form content. */
 	TEXTAREA = 'textarea',
 	/** Numeric input field */
@@ -126,6 +128,19 @@ export interface InputConfigField extends BaseConfigField {
 	 * `enableVariables` is also `true`.
 	 */
 	allowedVariables?: string[];
+}
+
+/**
+ * Masked single-line input for sensitive values such as API keys, tokens and
+ * webhook URLs. Rendered as a password box with a show/hide toggle.
+ * Masking is visual only: the value is stored in plain text in `Overlay.data`.
+ */
+export interface PasswordConfigField extends BaseConfigField {
+	type: ConfigsFieldType.PASSWORD | 'password';
+	/** Default value. Avoid setting one — it ships with the overlay code. */
+	value?: string;
+	/** Placeholder text shown when the input is empty. */
+	placeholder?: string;
 }
 
 /** Numeric input spinner. */
@@ -273,6 +288,7 @@ export interface ActionbuttonConfigField extends BaseConfigField {
  */
 export type ConfigField =
 	| InputConfigField
+	| PasswordConfigField
 	| TextareaConfigField
 	| NumberConfigField
 	| CheckboxConfigField
