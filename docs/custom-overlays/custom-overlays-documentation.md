@@ -394,7 +394,7 @@ A field object can now contain these properties:
 
 | Property        | Required | Purpose                                                                                                                                                                                                                                                                                            | Example                                                           |
 | --------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| **`type`**      | ✅       | UI control to render. Must be one of the `ConfigsFieldType` enum values (`input`, `textarea`, `number`, `checkbox`, `dropdown`, `multiselect`, `colorpicker`, `fontpicker`, `slider`, `imageupload`, `soundupload`, `videoupload`, `actionbutton`).                                                 | `"type": "dropdown"`                                              |
+| **`type`**      | ✅       | UI control to render. Must be one of the `ConfigsFieldType` enum values (`input`, `password`, `textarea`, `number`, `checkbox`, `dropdown`, `multiselect`, `colorpicker`, `fontpicker`, `slider`, `imageupload`, `soundupload`, `videoupload`, `actionbutton`).                                                 | `"type": "dropdown"`                                              |
 | **`label`**     | ✅       | Human-readable name shown in the sidebar.                                                                                                                                                                                                                                                          | `"label": "Favorite Color:"`                                      |
 | **`value`**     | ❌       | Default value that appears the first time the user opens the overlay (also pre populates `Overlay.data`). Omit it to leave the field blank/unchecked on first load.                                                                                                                                | `"value": 18`                                                     |
 | **`options`**   | ☑️\*     | Key value map of selectable choices. Required **only** for `dropdown`, `multiselect` and `slider`; ignored for other types. For `slider`, `options` supports `step`, `min`, `max`, `prefix`, `suffix`.                                                                                             | `"options": { "step": 5, "min": 0, "max": 100 }`                  |
@@ -410,6 +410,13 @@ Additional properties for text fields (`type: "input"` and `type: "textarea"`):
 | **`enableVariables`**  | ❌       | When `true`, renders a variable-enabled field that lets users insert variables (e.g., `{{username}}`) from a picker.                       | `"enableVariables": true`                     |
 | **`allowedVariables`** | ❌       | When present with `enableVariables: true`, limits the top of the picker to this list. System/function variables are still available below. | `"allowedVariables": ["username", "message"]` |
 | **`rows`**             | ❌       | **`textarea` only.** Visible row count. Defaults to `4`.                                                                                   | `"rows": 6`                                   |
+
+Additional properties for the password field (`type: "password"`):
+
+| Property          | Required | Purpose                                                                                                                                                 | Example                          |
+| ----------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| **`placeholder`** | ❌       | Placeholder text inside the field. Defaults to `Enter value`.                                                                                           | `"placeholder": "Paste API key"` |
+| **`value`**       | ❌       | Avoid setting a default — anyone who copies or shares the overlay code would get it. Leave it blank and let each streamer paste their own secret.       | —                                |
 
 Additional properties for media upload fields (`type: "imageupload"`, `"soundupload"`, `"videoupload"`):
 
@@ -471,6 +478,7 @@ Before looking at the individual properties (type, label, value, options), remem
 | type            | UI Control                  | `Overlay.data` value                          |
 | --------------- | --------------------------- | --------------------------------------------- |
 | `"input"`       | Single-line text box        | `string`                                      |
+| `"password"`    | Masked text box (show/hide) | `string`                                      |
 | `"textarea"`    | Multi-line text area        | `string`                                      |
 | `"number"`      | Numeric input spinner       | `number`                                      |
 | `"checkbox"`    | Checkbox selection          | `boolean`                                     |
@@ -483,6 +491,26 @@ Before looking at the individual properties (type, label, value, options), remem
 | `"soundupload"` | Audio upload picker         | `string` (uploaded asset URL)                 |
 | `"videoupload"` | Video upload picker         | `string` (uploaded asset URL)                 |
 | `"actionbutton"`| Clickable action button     | _none_ — fires the `configAction` event       |
+
+### Password Field
+
+Use `password` for anything the streamer should not show on screen while live — API keys, access tokens, webhook URLs. The value is masked in the Configs sidebar, with an eye button to reveal it temporarily. Password managers are told not to autofill it.
+
+```json
+{
+	"apiKey": {
+		"type": "password",
+		"label": "OpenWeather API key",
+		"placeholder": "Paste your API key"
+	}
+}
+```
+
+```js
+const res = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=London&appid=${Overlay.data.apiKey}`);
+```
+
+> ⚠️ Masking is visual only. The value is still saved in plain text in `Overlay.data`, it is readable by the overlay's JS, and it is sent with any request your code makes. Don't use it for secrets the overlay itself shouldn't hold, and never `console.log` it or render it into the DOM.
 
 ### Font Picker
 
