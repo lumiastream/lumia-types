@@ -1445,6 +1445,18 @@ export declare enum SystemVariables {
     LAST_GIFTER = "last_gifter",
     /** Most recent gift recipient (any platform). Use as {{last_gifted}}. */
     LAST_GIFTED = "last_gifted",
+    /** Most recent gifter this session (any platform), { name, amount, platform }. Use as {{session_last_gifter}}. */
+    SESSION_LAST_GIFTER = "session_last_gifter",
+    /** Gifted subs in SESSION_LAST_GIFTER's last gift. Use as {{session_last_gifter_amount}}. */
+    SESSION_LAST_GIFTER_AMOUNT = "session_last_gifter_amount",
+    /** Platform of SESSION_LAST_GIFTER (twitch, youtube, kick). Use as {{session_last_gifter_platform}}. */
+    SESSION_LAST_GIFTER_PLATFORM = "session_last_gifter_platform",
+    /** Top gifter this session (by total gifted subs, any platform), { name, amount, platform }. Use as {{session_top_gifter}}. */
+    SESSION_TOP_GIFTER = "session_top_gifter",
+    /** Total gifted subs for SESSION_TOP_GIFTER. Use as {{session_top_gifter_amount}}. */
+    SESSION_TOP_GIFTER_AMOUNT = "session_top_gifter_amount",
+    /** Platform of SESSION_TOP_GIFTER (twitch, youtube, kick). Use as {{session_top_gifter_platform}}. */
+    SESSION_TOP_GIFTER_PLATFORM = "session_top_gifter_platform",
     /** Cheers (bits/kicks) this session across all platforms. Use as {{session_cheers_count}}. */
     SESSION_CHEERS_COUNT = "session_cheers_count",
     /** Cheers this week across all platforms. Use as {{week_cheers_count}}. */
