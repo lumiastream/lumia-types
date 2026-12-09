@@ -296,6 +296,8 @@ export enum LumiaAlertValues {
 	/** Power-ups used */
 	TWITCH_POWERUPS = 'twitch-powerups',
 	TWITCH_MODIVERSARY = 'twitch-modiversary',
+	/** Viewer gifted Drops to other viewers */
+	TWITCH_GIFTED_DROPS = 'twitch-giftedDrops',
 
 	// YouTube alerts
 	/** YouTube stream went live */
@@ -717,6 +719,7 @@ export const LumiaAlertFriendlyValues = {
 	[LumiaAlertValues.TWITCH_WATCH_STREAK]: 'Twitch Watch Streak',
 	[LumiaAlertValues.TWITCH_POWERUPS]: 'Twitch Powerups',
 	[LumiaAlertValues.TWITCH_MODIVERSARY]: 'Twitch Modiversary',
+	[LumiaAlertValues.TWITCH_GIFTED_DROPS]: 'Twitch Gifted Drops',
 	[LumiaAlertValues.YOUTUBE_STREAM_LIVE]: 'Youtube Stream Live',
 	[LumiaAlertValues.YOUTUBE_STREAM_OFFLINE]: 'Youtube Stream Offline',
 	[LumiaAlertValues.YOUTUBE_FIRST_CHATTER]: 'Youtube First Chatter',

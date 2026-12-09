@@ -1884,6 +1884,61 @@ export const LumiaAlertConfigs: Record<
 			{ type: LumiaVariationConditions.EQUAL_VARIABLE },
 		],
 	},
+	[LumiaAlertValues.TWITCH_GIFTED_DROPS]: {
+		connection: LumiaIntegrations.TWITCH,
+		message: '{{username}} gifted Drops to {{recipient_count}} viewers',
+		eventlistMessage: 'Gifted Drops',
+		eventlistDetailedMessage: 'gifted Drops to {{recipient_count}} viewers',
+		acceptedVariables: AllVariables.twitch.alerts.giftedDrops,
+		firstMessageTemplate: '{{username}}',
+		secondMessageTemplate: 'gifted Drops to {{recipient_count}} viewers',
+		quickActions: [
+			{
+				label: '5 gifted Drops',
+				dynamic: { value: 5, username: 'lumiastream' },
+				extraSettings: {
+					username: 'lumiastream',
+					avatar: 'https://static-cdn.jtvnw.net/jtv_user_pictures/2b1fa336-f9b2-42cf-bd2c-98675da74982-profile_image-70x70.png',
+					recipient_count: 5,
+					amount: 5,
+				},
+			},
+			{
+				label: '25 gifted Drops',
+				dynamic: { value: 25, username: 'lumiastream' },
+				extraSettings: {
+					username: 'lumiastream',
+					avatar: 'https://static-cdn.jtvnw.net/jtv_user_pictures/2b1fa336-f9b2-42cf-bd2c-98675da74982-profile_image-70x70.png',
+					recipient_count: 25,
+					amount: 25,
+				},
+			},
+		],
+		inputFields: [
+			{
+				type: 'text',
+				label: 'Username',
+				variableField: 'username',
+				required: false,
+				default: 'lumiastream',
+			},
+			{
+				type: 'number',
+				label: 'Recipients',
+				dynamicField: 'value',
+				variableField: 'recipient_count',
+				required: true,
+				default: 5,
+			},
+		],
+		LumiaVariationConditions: [
+			{ type: LumiaVariationConditions.RANDOM },
+			{ type: LumiaVariationConditions.EQUAL_USERNAME },
+			{ type: LumiaVariationConditions.EQUAL_NUMBER, description: 'Gifted Drops recipients is equal to' },
+			{ type: LumiaVariationConditions.GREATER_NUMBER, description: 'Gifted Drops recipients is greater than or equal to' },
+			{ type: LumiaVariationConditions.EQUAL_VARIABLE },
+		],
+	},
 	[LumiaAlertValues.TWITCH_POWERUPS]: {
 		connection: LumiaIntegrations.TWITCH,
 		hasAlertImage: true,

@@ -196,6 +196,8 @@ export type {
 	TwitchWatchStreakExtraSettings,
 	TwitchModiversaryDynamic,
 	TwitchModiversaryExtraSettings,
+	TwitchGiftedDropsDynamic,
+	TwitchGiftedDropsExtraSettings,
 	TwitchPowerupsDynamic,
 	TwitchPowerupsExtraSettings,
 	TwitchRedemptionDynamic,
