@@ -883,6 +883,7 @@ All take a `value` object.
 | base | type | `value` | notes |
 | --- | --- | --- | --- |
 | `switchbot` | `turnOn` / `turnOff` / `toggle` | `{ deviceId: "<id>" }` | |
+| `switchbot` | `setLightEffect` | `{ deviceId: "<id>", effectId: 3 }` | preset effect `0`–`25` (0 Romance, 1 Vitality, 2 Heartthrob, 3 Party, 4 Dynamic, 5 Mystery, 6 Lightning, 7 Rock, 8 Starlight, 9 Valentine's Day, 10 Dream, 11 Alarm, 12 Fireworks, 13 Waves, 14 Christmas, 15 Rainbow, 16 Game, 17 Halloween, 18 Meditation, 19 Starlit Sky, 20 Sleep, 21 Film, 22 Sunrise, 23 Sunset, 24 New Year, 25 Cherry Blossom); RGBIC/RGBICWW lights only (Permanent Outdoor Lights, Neon Rope/Wire Rope, Ceiling Light, Floor Lamp, Strip Light, Light Bars) |
 | `wavelink` | `FILTER_SET` | `{ filterId: "<uuid>", isEnabled: true, inputId: "Wave Link Mic In 1" }` | enable/disable an input's filter; `filterId: "ALL_EFFECTS"` targets every effect on that input |
 | `wavelink` | `SET_INPUT_VOLUME` | `{ inputId: "<id>", volume: 50, mixerID: "com.elgato.mix.local" }` | volume 0–100; mixer `local`/`stream`/`all` |
 | `wavelink` | `MUTE_INPUT` | `{ inputId: "<id>", muted: true, mixerID: "com.elgato.mix.local" }` | |
