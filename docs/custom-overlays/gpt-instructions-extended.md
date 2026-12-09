@@ -103,7 +103,7 @@ Always match with exact string equality — never `includes`, never substring ma
 - `twitch-goalStarted`, `twitch-goalProgressed`, `twitch-goalEnded`
 - `twitch-charityDonation`, `twitch-charityCampaignStarted`, `twitch-charityCampaignProgressed`, `twitch-charityCampaignStopped`
 - `twitch-banned`, `twitch-timeout`, `twitch-timeoutOver`, `twitch-shoutoutReceive`
-- `twitch-adStarted`, `twitch-adStopped`, `twitch-watchStreak`, `twitch-powerups`
+- `twitch-adStarted`, `twitch-adStopped`, `twitch-watchStreak`, `twitch-powerups`, `twitch-giftedDrops`
 
 Gifted subs fire `twitch-giftSubscription`, never `twitch-subscriber` (that one is only for self-bought subs). By default one alert covers a whole gift bomb: count in `data.dynamic.giftAmount`, gifter in `extraSettings.gifter`, recipients in `extraSettings.recipients`. If the streamer turns off "Treat multiple Sub Gifts as one alert", one alert fires per recipient with `giftAmount: 1` and `extraSettings.recipient`. Summing `giftAmount` is right in both modes.
 

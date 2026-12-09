@@ -486,6 +486,23 @@ export interface TwitchModiversaryExtraSettings {
 	platform: 'twitch';
 }
 
+// Gifted Drops -------------------------------------------------------------
+export interface TwitchGiftedDropsDynamic {
+	value: number;
+	username: string;
+}
+export interface TwitchGiftedDropsExtraSettings {
+	username: string;
+	displayname: string;
+	avatar?: string;
+	userId: string | number;
+	recipient_count: number;
+	amount: number;
+	message?: string;
+	system_message?: string;
+	platform: 'twitch';
+}
+
 // Powerups -----------------------------------------------------------------
 export interface TwitchPowerupsDynamic {
 	value: number;
@@ -760,6 +777,7 @@ export type AlertEventInputMap = {
 	[LumiaAlertValues.TWITCH_STREAM_OFFLINE]: { dynamic: TwitchStreamOfflineDynamic; extraSettings: TwitchStreamOfflineExtraSettings };
 	[LumiaAlertValues.TWITCH_WATCH_STREAK]: { dynamic: TwitchWatchStreakDynamic; extraSettings: TwitchWatchStreakExtraSettings };
 	[LumiaAlertValues.TWITCH_MODIVERSARY]: { dynamic: TwitchModiversaryDynamic; extraSettings: TwitchModiversaryExtraSettings };
+	[LumiaAlertValues.TWITCH_GIFTED_DROPS]: { dynamic: TwitchGiftedDropsDynamic; extraSettings: TwitchGiftedDropsExtraSettings };
 	[LumiaAlertValues.TWITCH_POWERUPS]: { dynamic: TwitchPowerupsDynamic; extraSettings: TwitchPowerupsExtraSettings };
 	[LumiaAlertValues.TWITCH_REDEMPTION]: { dynamic: TwitchRedemptionDynamic; extraSettings: TwitchRedemptionExtraSettings };
 	[LumiaAlertValues.TWITCH_SESSION_FOLLOWERS]: { dynamic: SessionAggregateDynamic; extraSettings: SessionAggregateExtraSettings };
@@ -816,6 +834,7 @@ export type AlertEventUnion =
 	| IAlertEvent<TwitchStreamOfflineDynamic, TwitchStreamOfflineExtraSettings>
 	| IAlertEvent<TwitchWatchStreakDynamic, TwitchWatchStreakExtraSettings>
 	| IAlertEvent<TwitchModiversaryDynamic, TwitchModiversaryExtraSettings>
+	| IAlertEvent<TwitchGiftedDropsDynamic, TwitchGiftedDropsExtraSettings>
 	| IAlertEvent<TwitchPowerupsDynamic, TwitchPowerupsExtraSettings>
 	| IAlertEvent<TwitchRedemptionDynamic, TwitchRedemptionExtraSettings>
 	| IAlertEvent<SessionAggregateDynamic, SessionAggregateExtraSettings>

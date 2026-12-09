@@ -859,6 +859,8 @@ export declare enum LumiaAlertValues {
     /** Power-ups used */
     TWITCH_POWERUPS = "twitch-powerups",
     TWITCH_MODIVERSARY = "twitch-modiversary",
+    /** Viewer gifted Drops to other viewers */
+    TWITCH_GIFTED_DROPS = "twitch-giftedDrops",
     /** YouTube stream went live */
     YOUTUBE_STREAM_LIVE = "youtube-streamLive",
     /** YouTube stream went offline */

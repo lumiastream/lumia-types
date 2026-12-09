@@ -94,6 +94,7 @@ export const LumiaMapAlertTypeToEventListType: Partial<Record<LumiaAlertValues, 
 	[LumiaAlertValues.TWITCH_POWERUPS]: LumiaEventListTypes.BITS,
 	[LumiaAlertValues.TWITCH_WATCH_STREAK]: LumiaEventListTypes.SHARES,
 	[LumiaAlertValues.TWITCH_MODIVERSARY]: LumiaEventListTypes.SHARES,
+	[LumiaAlertValues.TWITCH_GIFTED_DROPS]: LumiaEventListTypes.GIFTS,
 
 	// --- YouTube ---
 	[LumiaAlertValues.YOUTUBE_SUBSCRIBER]: LumiaEventListTypes.FOLLOWER,

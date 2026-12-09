@@ -3145,6 +3145,7 @@ export const AllVariables = {
 			watchStreak: ['username', 'userId', 'displayname', 'avatar', 'streak_count', 'channel_points_awarded', 'amount', 'message', 'system_message'],
 			powerups: ['username', 'avatar', 'type', 'amount', 'message', 'reward_id', 'powerup_source'],
 			modiversary: ['username', 'userId', 'displayname', 'avatar', 'months', 'message', 'system_message'],
+			giftedDrops: ['username', 'userId', 'displayname', 'avatar', 'recipient_count', 'amount', 'message', 'system_message'],
 		},
 	},
 	twitter: {
