@@ -1,0 +1,35 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "lumia-stream",
+	"description": "Write Lumia Stream Custom Overlays and Custom JavaScript for commands and alerts, grounded in the official Lumia Stream documentation.",
+	"author": {
+		"name": "Lumia Stream",
+		"url": "https://lumiastream.com"
+	},
+	"homepage": "https://dev.lumiastream.com",
+	"keywords": ["lumia stream", "streaming", "overlays", "obs", "twitch", "custom code", "chatbot"],
+	"extensions": {
+		"com.openai": {
+			"interface": {
+				"displayName": "Lumia Stream",
+				"shortDescription": "Overlays and custom code",
+				"longDescription": "Build Lumia Stream Custom Overlays (HTML, CSS, JS, Configs and Data tabs) and Custom JavaScript for commands and alerts. Answers follow the official Lumia Stream documentation, helper functions and examples, so the code pastes straight into Lumia Stream.",
+				"developerName": "Lumia Stream",
+				"capabilities": [
+					"Write complete Custom Overlays ready to paste into the five overlay tabs",
+					"Write Custom JavaScript for Lumia commands and alerts using the documented helpers",
+					"Debug and explain existing overlay or custom code"
+				],
+				"websiteURL": "https://lumiastream.com",
+				"supportURL": "https://dev.lumiastream.com",
+				"defaultPrompt": [
+					"Make an overlay that shows the latest follower with a slide-in animation",
+					"Write custom code that gives a viewer 100 points when they use !daily once a day",
+					"Why does my custom code hang without finishing?"
+				],
+				"composerIcon": "./assets/logo.png",
+				"logo": "./assets/logo.png"
+			}
+		}
+	}
+}
