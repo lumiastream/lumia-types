@@ -41,8 +41,7 @@
     "sync:custom-overlays": "node ./scripts/sync-custom-overlay-types.mjs",
     "sync:custom-code": "node ./scripts/sync-custom-code-docs.mjs",
     "sync:chatbot": "node ./scripts/sync-chatbot-docs.mjs",
-    "postpublish": "node ./scripts/postpublish-install.mjs",
-    "build:chatgpt-plugin": "node ./scripts/build-chatgpt-plugin.mjs"
+    "postpublish": "node ./scripts/postpublish-install.mjs"
   },
   "keywords": [],
   "author": "",
