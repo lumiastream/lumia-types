@@ -8,13 +8,10 @@ This layer is a real-time, configurable overlay component with support for dynam
 -   **Configs** – Input schema used to customize the component
 -   **Data** – Holds the actual values for the defined fields
 
-## Chat GPT Lumia Overlay Assistant
+## Overlay AI Assistant
 
-We offer a Chat GPT Lumia overlay assistant that can help you with your custom overlay creation.
-Ask it a question like Create an overlay that changes color every time a new chat command comes in.
-It knows our documentation and can help out a ton
-
-Access it here: [Chat GPT Lumia Overlay Assistant](https://chatgpt.com/g/g-6760d2a59b048191b17812250884971b-lumia-custom-overlays-assistant)
+The custom overlay editor has a built-in AI assistant. Open a Custom Overlay layer, select **AI Assistant**, and describe what you want, for example: Create an overlay that changes color every time a new chat command comes in.
+It knows this documentation and writes the code straight into the HTML, CSS, JS, Configs and Data tabs.
 
 ---
 

@@ -28,7 +28,7 @@ Build the request as a Custom Overlay unless the user explicitly asks for one of
 - background logic that must run without an overlay open
 - reusable logic shared across many Lumia features
 
-Then give a short handoff note (what the plugin would do and that the Plugins GPT / Lumia Plugin SDK covers it) and stop.
+Then give a short handoff note (what the plugin would do and that the Lumia Plugin SDK covers it) and stop.
 
 ---
 
