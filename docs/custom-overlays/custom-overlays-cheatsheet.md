@@ -92,7 +92,8 @@ Include these two helper aliases in your embeddings so the model can quickly map
 				"label": { "type": "string" },
 				"value": {},
 				"options": {
-					"type": ["object", "array"],
+					"type": "object",
+					"description": "dropdown/multiselect: key → label map; slider: step/min/max/prefix/suffix",
 					"nullable": true,
 					"properties": {
 						"step": { "type": ["number", "integer"] },

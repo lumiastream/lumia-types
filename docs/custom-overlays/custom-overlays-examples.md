@@ -2590,15 +2590,15 @@ html, body, #board {
     "value": [
       "anyone"
     ],
-    "options": [
-      "anyone",
-      "mod",
-      "vip",
-      "subscriber",
-      "tier2",
-      "tier3",
-      "follower"
-    ]
+    "options": {
+      "anyone": "anyone",
+      "mod": "mod",
+      "vip": "vip",
+      "subscriber": "subscriber",
+      "tier2": "tier2",
+      "tier3": "tier3",
+      "follower": "follower"
+    }
   },
   "allowBits": {
     "type": "checkbox",
