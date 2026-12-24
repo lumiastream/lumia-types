@@ -135,6 +135,11 @@ const bitsImageUrl = (amount: number): string => {
 	return `https://d3aqoihi2n8ty8.cloudfront.net/actions/cheer/dark/animated/${tier}/4.gif`;
 };
 
+const REFERRAL_PAYMENT_TYPES: LumiaSelectionOption[] = [
+	{ label: 'First payment', value: 'first' },
+	{ label: 'Recurring payment', value: 'recurring' },
+];
+
 export const LumiaAlertConfigs: Record<
 	LumiaAlertValues | string,
 	{
@@ -821,6 +826,36 @@ export const LumiaAlertConfigs: Record<
 			{ type: LumiaVariationConditions.EQUAL_NUMBER, description: 'Outcome Amount is equal to' },
 			{ type: LumiaVariationConditions.EQUAL_STRING, description: 'Slots Combo is equal to' },
 			{ type: LumiaVariationConditions.EQUAL_USERNAME },
+			{ type: LumiaVariationConditions.EQUAL_VARIABLE },
+		],
+	},
+	[LumiaAlertValues.LUMIASTREAM_REFERRAL]: {
+		connection: LumiaIntegrations.LUMIASTREAM,
+		message: 'New Lumia Stream referral with the code {{referral_code}}!',
+		eventlistSpecialUsername: 'lumiastream',
+		eventlistMessage: 'Referral',
+		eventlistDetailedMessage: 'Referral payment with the code {{referral_code}}',
+		acceptedVariables: AllVariables.lumiastream.alerts.referral,
+		secondMessageTemplate: 'New Lumia Stream referral with the code {{referral_code}}!',
+		quickActions: [
+			{ label: 'First payment', dynamic: { value: 'first' }, extraSettings: { referral_code: 'lumiastream', payment_type: 'first' } },
+			{ label: 'Recurring payment', dynamic: { value: 'recurring' }, extraSettings: { referral_code: 'lumiastream', payment_type: 'recurring' } },
+		],
+		inputFields: [
+			{ type: 'text', label: 'Referral code', variableField: 'referral_code', default: 'lumiastream', required: true },
+			{
+				type: 'selection',
+				label: 'Payment',
+				dynamicField: 'value',
+				variableField: 'payment_type',
+				default: 'first',
+				required: true,
+				selections: REFERRAL_PAYMENT_TYPES,
+			},
+		],
+		LumiaVariationConditions: [
+			{ type: LumiaVariationConditions.RANDOM },
+			{ type: LumiaVariationConditions.EQUAL_SELECTION, description: 'Payment is equal to', selections: REFERRAL_PAYMENT_TYPES },
 			{ type: LumiaVariationConditions.EQUAL_VARIABLE },
 		],
 	},
