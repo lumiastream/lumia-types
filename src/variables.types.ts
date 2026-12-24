@@ -2169,6 +2169,7 @@ export const AllVariables = {
 			variableChanged: ['variable_name', 'variable_value', 'variable_previous_value'],
 			rouletteWinner: ['username', 'platform', 'outcome_amount', 'ball_position'],
 			slotsWinner: ['username', 'platform', 'outcome_amount', 'slots_combo'],
+			referral: ['referral_code', 'payment_type'],
 		},
 	},
 	crowdcontrol: {
