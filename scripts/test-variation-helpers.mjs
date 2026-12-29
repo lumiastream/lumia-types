@@ -175,6 +175,18 @@ test('tracks count-is-multiple-of crossings and respects skipVariationUpdates', 
 	assert.equal(check(config, { value: 0, total: 20, previousTotal: 10 }), config.variations[0]);
 });
 
+test('compares only the given totals when usePreviousTotal is set', () => {
+	resetVariationCumulativeTracking(silentLogger);
+	const config = alertConfig([variation('every 100', LumiaVariationConditions.COUNT_IS_MULTIPLE_OF, 100)], { onlyVariation: true });
+	const likes = (previousTotal, total) => check(config, { value: total, total, previousTotal, usePreviousTotal: true });
+
+	assert.equal(likes(480, 510), config.variations[0]);
+	assert.equal(likes(90, 105), config.variations[0]);
+	assert.equal(likes(105, 199), null);
+	assert.equal(likes(150, 450), config.variations[0]);
+	assert.equal(likes(undefined, 500), null);
+});
+
 test('can use condition.value as count total when requested', () => {
 	resetVariationCumulativeTracking(silentLogger);
 	const config = alertConfig([variation('every 10', LumiaVariationConditions.COUNT_IS_MULTIPLE_OF, 10)], { onlyVariation: true });

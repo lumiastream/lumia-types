@@ -112,6 +112,7 @@ export interface LumiaDynamicCondition {
 	username?: string;
 	total?: number;
 	previousTotal?: number;
+	usePreviousTotal?: boolean;
 	lumiauserlevels?: number[];
 }
 
@@ -1619,6 +1620,13 @@ export const LumiaAlertConfigs: Record<
 				required: true,
 				default: 100,
 			},
+			{
+				type: 'text',
+				label: 'Message',
+				variableField: 'message',
+				required: false,
+				default: 'Great stream',
+			},
 		],
 		LumiaVariationConditions: [
 			{ type: LumiaVariationConditions.RANDOM },
@@ -1694,6 +1702,13 @@ export const LumiaAlertConfigs: Record<
 				variableField: 'amount',
 				required: true,
 				default: 500,
+			},
+			{
+				type: 'text',
+				label: 'Message',
+				variableField: 'message',
+				required: false,
+				default: 'Great stream',
 			},
 		],
 		LumiaVariationConditions: [
@@ -5187,6 +5202,7 @@ export const LumiaAlertConfigs: Record<
 			{ type: LumiaVariationConditions.RANDOM },
 			{ type: LumiaVariationConditions.EQUAL_NUMBER, description: 'Likes is equal to' },
 			{ type: LumiaVariationConditions.GREATER_NUMBER, description: 'Likes is greater than or equal to' },
+			{ type: LumiaVariationConditions.COUNT_IS_MULTIPLE_OF, description: 'Likes is a multiple of' },
 			{ type: LumiaVariationConditions.EQUAL_VARIABLE },
 		],
 	},
@@ -5684,7 +5700,10 @@ export const LumiaAlertConfigs: Record<
 				default: 100,
 			},
 		],
-		LumiaVariationConditions: [{ type: LumiaVariationConditions.GREATER_NUMBER, description: 'User Like Count is greater than or equal to' }],
+		LumiaVariationConditions: [
+			{ type: LumiaVariationConditions.GREATER_NUMBER, description: 'User Like Count is greater than or equal to' },
+			{ type: LumiaVariationConditions.COUNT_IS_MULTIPLE_OF, description: 'User Like Count is a multiple of' },
+		],
 	},
 	[LumiaAlertValues.TIKTOK_TOTAL_LIKES]: {
 		connection: LumiaIntegrations.TIKTOK,
@@ -5746,7 +5765,10 @@ export const LumiaAlertConfigs: Record<
 				default: 1000,
 			},
 		],
-		LumiaVariationConditions: [{ type: LumiaVariationConditions.GREATER_NUMBER, description: 'Total Like Count is greater than or equal to' }],
+		LumiaVariationConditions: [
+			{ type: LumiaVariationConditions.GREATER_NUMBER, description: 'Total Like Count is greater than or equal to' },
+			{ type: LumiaVariationConditions.COUNT_IS_MULTIPLE_OF, description: 'Total Like Count is a multiple of' },
+		],
 	},
 	[LumiaAlertValues.TIKTOK_GIFT]: {
 		connection: LumiaIntegrations.TIKTOK,

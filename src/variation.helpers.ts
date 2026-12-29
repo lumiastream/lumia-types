@@ -409,6 +409,10 @@ const evaluateCountIsMultipleOf = <TConfig extends LumiaVariationConfigLike<TVar
 	}
 
 	const currIdx = Math.floor(numericTotal / numericStep);
+	if (condition.usePreviousTotal) {
+		return currIdx > Math.floor(Number(previousTotal) / numericStep);
+	}
+
 	const storedIdx = lastCountMultipleIdxByKey.get(key);
 	const hasPrevTotal = previousTotal !== undefined;
 	const shouldCommit = !options.skipVariationUpdates;
