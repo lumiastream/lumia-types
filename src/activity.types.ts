@@ -188,6 +188,8 @@ export enum LumiaAlertValues {
 	/** Slots winner */
 	LUMIASTREAM_SLOTS_WINNER = 'lumiastream-slotsWinner',
 
+	LUMIASTREAM_REFERRAL = 'lumiastream-referral',
+
 	// Twitch alerts
 	/** Twitch extension interaction */
 	TWITCH_EXTENSION = 'twitch-extension',
@@ -665,6 +667,7 @@ export const LumiaAlertFriendlyValues = {
 	[LumiaAlertValues.LUMIASTREAM_VARIABLE_CHANGED]: 'Variable Changed',
 	[LumiaAlertValues.LUMIASTREAM_ROULETTE_WINNER]: 'Roulette Winner',
 	[LumiaAlertValues.LUMIASTREAM_SLOTS_WINNER]: 'Slots Winner',
+	[LumiaAlertValues.LUMIASTREAM_REFERRAL]: 'Referral',
 	[LumiaAlertValues.TWITCH_EXTENSION]: 'Twitch Extension',
 	[LumiaAlertValues.TWITCH_POINTS]: 'Twitch Points',
 	[LumiaAlertValues.TWITCH_STREAM_LIVE]: 'Twitch Stream Live',

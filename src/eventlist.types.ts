@@ -225,6 +225,7 @@ export const AlertsToFilter: LumiaAlertValues[] = [
 	LumiaAlertValues.LUMIASTREAM_VARIABLE_CHANGED,
 	LumiaAlertValues.LUMIASTREAM_ROULETTE_WINNER,
 	LumiaAlertValues.LUMIASTREAM_SLOTS_WINNER,
+	LumiaAlertValues.LUMIASTREAM_REFERRAL,
 
 	// --- Twitch ---
 	LumiaAlertValues.TWITCH_STREAM_LIVE,

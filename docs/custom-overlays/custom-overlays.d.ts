@@ -752,6 +752,7 @@ export declare enum LumiaAlertValues {
     LUMIASTREAM_ROULETTE_WINNER = "lumiastream-rouletteWinner",
     /** Slots winner */
     LUMIASTREAM_SLOTS_WINNER = "lumiastream-slotsWinner",
+    LUMIASTREAM_REFERRAL = "lumiastream-referral",
     /** Twitch extension interaction */
     TWITCH_EXTENSION = "twitch-extension",
     /** Twitch channel points redemption */
